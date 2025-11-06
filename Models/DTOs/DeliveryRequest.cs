@@ -1,0 +1,17 @@
+﻿namespace EverestCourierService.Models.DTOs
+{
+    public class DeliveryRequest
+    {
+        public double BaseDeliveryCost { get; set; }
+        public int NumberOfPackages { get; set; }
+        public List<PackageInput> Packages { get; set; }
+    }
+
+    public class PackageInput
+    {
+        public string PackageId { get; set; }
+        public double Weight { get; set; }
+        public double Distance { get; set; }
+        public string OfferCode { get; set; }
+    }
+}
