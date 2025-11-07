@@ -8,7 +8,7 @@ namespace EverestCourierService.Models
     {
         [Key]
         [MaxLength(50)]
-        public string Code { get; set; }
+        public string Code { get; set; } = string.Empty;
 
         [Required]
         [Range(0, 100)]
@@ -29,7 +29,7 @@ namespace EverestCourierService.Models
         public bool IsActive { get; set; } = true;
 
         [MaxLength(500)]
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         public DateTime? ValidFrom { get; set; }
         public DateTime? ValidUntil { get; set; }

@@ -53,7 +53,7 @@ namespace EverestCourierService.Services
             return vehicles;
         }
 
-        private Shipment FindBestShipment(List<Package> packages, double maxWeight)
+        private Shipment? FindBestShipment(List<Package> packages, double maxWeight)
         {
             // Generate all possible shipment combinations
             var possibleShipments = GeneratePossibleShipments(packages, maxWeight);

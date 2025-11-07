@@ -2,10 +2,10 @@
 {
     public class Package
     {
-        public string Id { get; set; }
+        public string Id { get; set; } = string.Empty;
         public double Weight { get; set; }
         public double Distance { get; set; }
-        public string OfferCode { get; set; }
+        public string OfferCode { get; set; } = string.Empty;
 
         // Calculated properties
         public double DeliveryCost { get; set; }

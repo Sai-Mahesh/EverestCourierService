@@ -22,7 +22,7 @@ namespace EverestCourierService.Repositories
                 .ToList();
         }
 
-        public Offer GetOfferByCode(string code)
+        public Offer? GetOfferByCode(string code)
         {
             return _context.Offers
                 .FirstOrDefault(o =>

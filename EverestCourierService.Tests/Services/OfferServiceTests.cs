@@ -61,7 +61,7 @@ namespace EverestCourierService.Tests.Services
 
             _mockRepository
                 .Setup(r => r.GetOfferByCode("INVALID"))
-                .Returns((Offer)null);
+                .Returns((Offer?)null);  // ✅ Cast to nullable
 
             // Act
             var discount = _service.CalculateDiscount(package, 700);
@@ -109,17 +109,17 @@ namespace EverestCourierService.Tests.Services
         [InlineData("OFR003", 50, 150, true)]
         public void IsOfferValid_VariousScenarios_ReturnsExpectedResult(
             string offerCode, double weight, double distance, bool expected)
-        {
-            // Arrange
-            var package = new Package
-            {
-                Weight = weight,
-                Distance = distance,
-                OfferCode = offerCode
-            };
+                {
+                    // Arrange
+                    var package = new Package
+                    {
+                        Weight = weight,
+                        Distance = distance,
+                        OfferCode = offerCode
+                    };
 
-            var offers = new[]
-            {
+                    var offers = new[]
+                    {
                 new Offer { Code = "OFR001", MinWeight = 70, MaxWeight = 200, MinDistance = 0, MaxDistance = 200 },
                 new Offer { Code = "OFR002", MinWeight = 100, MaxWeight = 250, MinDistance = 50, MaxDistance = 150 },
                 new Offer { Code = "OFR003", MinWeight = 10, MaxWeight = 150, MinDistance = 50, MaxDistance = 250 }
@@ -127,7 +127,7 @@ namespace EverestCourierService.Tests.Services
 
             _mockRepository
                 .Setup(r => r.GetOfferByCode(It.IsAny<string>()))
-                .Returns<string>(code => offers.FirstOrDefault(o => o.Code == code));
+                .Returns<string>(code => offers.FirstOrDefault(o => o.Code == code));  // ✅ Remove explicit cast
 
             // Act
             var result = _service.IsOfferValid(offerCode, package);

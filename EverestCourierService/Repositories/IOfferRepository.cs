@@ -6,7 +6,7 @@ namespace EverestCourierService.Repositories
     public interface IOfferRepository
     {
         List<Offer> GetAllOffers();
-        Offer GetOfferByCode(string code);
+        Offer? GetOfferByCode(string code);
         void AddOffer(Offer offer);
         void UpdateOffer(Offer offer);
         void DeleteOffer(string code);
