@@ -5,6 +5,10 @@
         public double BaseDeliveryCost { get; set; }
         public int NumberOfPackages { get; set; }
         public List<PackageInput> Packages { get; set; }
+        public int? NumberOfVehicles { get; set; }
+        public double? MaxSpeed { get; set; }
+        public double? MaxCarriableWeight { get; set; }
+
     }
 
     public class PackageInput
