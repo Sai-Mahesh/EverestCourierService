@@ -1,5 +1,5 @@
 ﻿using EverestCourierService.Models;
-using EverestCourierService.Services.Interfaces;
+using EverestCourierService.Interfaces;
 
 namespace EverestCourierService.Services
 {

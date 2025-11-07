@@ -28,6 +28,7 @@ builder.Services.AddDbContext<CourierDbContext>(options =>
 builder.Services.AddScoped<IOfferRepository, OfferRepository>();
 builder.Services.AddScoped<IOfferService, OfferService>();
 builder.Services.AddScoped<IDeliveryCostService, DeliveryCostService>();
+builder.Services.AddScoped<IDeliveryTimeService, DeliveryTimeService>();
 
 var app = builder.Build();
 

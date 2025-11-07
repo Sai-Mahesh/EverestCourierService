@@ -1,6 +1,6 @@
 ﻿using EverestCourierService.Models;
 
-namespace EverestCourierService.Services.Interfaces
+namespace EverestCourierService.Interfaces
 {
     public interface IDeliveryTimeService
     {
