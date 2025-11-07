@@ -71,3 +71,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Database files
+*.db
+*.db-shm
+*.db-wal

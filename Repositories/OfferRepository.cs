@@ -1,57 +1,57 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using EverestCourierService.Data;
 using EverestCourierService.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EverestCourierService.Repositories
 {
     public class OfferRepository : IOfferRepository
     {
-        private readonly List<Offer> _offers;
+        private readonly CourierDbContext _context;
 
-        public OfferRepository()
+        public OfferRepository(CourierDbContext context)
         {
-            // Initialize with the offers from the problem statement
-            _offers = new List<Offer>
-            {
-                new Offer
-                {
-                    Code = "OFR001",
-                    DiscountPercentage = 10,
-                    MinWeight = 70,
-                    MaxWeight = 200,
-                    MinDistance = 0,
-                    MaxDistance = 200
-                },
-                new Offer
-                {
-                    Code = "OFR002",
-                    DiscountPercentage = 7,
-                    MinWeight = 100,
-                    MaxWeight = 250,
-                    MinDistance = 50,
-                    MaxDistance = 150
-                },
-                new Offer
-                {
-                    Code = "OFR003",
-                    DiscountPercentage = 5,
-                    MinWeight = 10,
-                    MaxWeight = 150,
-                    MinDistance = 50,
-                    MaxDistance = 250
-                }
-            };
+            _context = context;
         }
 
         public List<Offer> GetAllOffers()
         {
-            return _offers;
+            return _context.Offers
+                .Where(o => o.IsActive)
+                .ToList();
         }
 
         public Offer GetOfferByCode(string code)
         {
-            return _offers.FirstOrDefault(o =>
-                o.Code.Equals(code, System.StringComparison.OrdinalIgnoreCase));
+            return _context.Offers
+                .FirstOrDefault(o =>
+                    o.Code.Equals(code, System.StringComparison.OrdinalIgnoreCase) &&
+                    o.IsActive);
+        }
+
+        public void AddOffer(Offer offer)
+        {
+            _context.Offers.Add(offer);
+            _context.SaveChanges();
+        }
+
+        public void UpdateOffer(Offer offer)
+        {
+            offer.UpdatedAt = System.DateTime.UtcNow;
+            _context.Offers.Update(offer);
+            _context.SaveChanges();
+        }
+
+        public void DeleteOffer(string code)
+        {
+            var offer = _context.Offers.Find(code);
+            if (offer != null)
+            {
+                offer.IsActive = false;
+                offer.UpdatedAt = System.DateTime.UtcNow;
+                _context.SaveChanges();
+            }
         }
     }
 }
