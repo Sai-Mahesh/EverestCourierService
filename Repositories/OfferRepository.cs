@@ -26,7 +26,7 @@ namespace EverestCourierService.Repositories
         {
             return _context.Offers
                 .FirstOrDefault(o =>
-                    o.Code.Equals(code, System.StringComparison.OrdinalIgnoreCase) &&
+                    o.Code.ToLower() == code.ToLower() &&
                     o.IsActive);
         }
 
