@@ -22,7 +22,7 @@ namespace EverestCourierService.Controllers
         [HttpPost("cost")]
         public ActionResult<DeliveryResponse> CalculateDeliveryCost([FromBody] DeliveryRequest request)
         {
-            if (request == null || request.Packages == null || !request.Packages.Any())
+            if (request == null || request.Packages == null || request.Packages.Count == 0)
             {
                 return BadRequest("Invalid request");
             }
