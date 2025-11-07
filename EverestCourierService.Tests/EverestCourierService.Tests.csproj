@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\EverestCourierService.csproj" />
+  <ProjectReference Include="..\EverestCourierService\EverestCourierService.csproj" />
   </ItemGroup>
 
 </Project>
